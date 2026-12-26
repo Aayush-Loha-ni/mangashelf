@@ -1,0 +1,287 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-26T08:15:00.000Z",
+  "series": [
+    {
+      "id": "ashfall-ronin",
+      "title": "Ashfall Ronin",
+      "altTitle": "Hai no Ronin",
+      "description": "A masterless swordsman walks a dead empire with one rule: finish every fight before the ash settles. When a hunter from his past appears on the road north, hiding stops being an option.",
+      "type": "Manga",
+      "status": "Ongoing",
+      "genres": ["Action", "Fantasy", "Adventure"],
+      "author": "Rin Kagawa",
+      "artist": "Rin Kagawa",
+      "year": 2026,
+      "language": "English",
+      "cover": "uploads/ashfall-ronin/cover.svg",
+      "coverWidth": 720,
+      "coverHeight": 1080,
+      "featured": true,
+      "createdAt": "2026-10-12T09:00:00.000Z",
+      "updatedAt": "2026-12-24T18:20:00.000Z",
+      "chapters": [
+        {
+          "id": "ch-1",
+          "number": 1,
+          "title": "The Road of Ash",
+          "pages": [
+            { "src": "uploads/ashfall-ronin/ch-1/001.svg", "width": 800, "height": 1200 },
+            { "src": "uploads/ashfall-ronin/ch-1/002.svg", "width": 800, "height": 1200 },
+            { "src": "uploads/ashfall-ronin/ch-1/003.svg", "width": 800, "height": 1200 }
+          ],
+          "createdAt": "2026-11-02T12:00:00.000Z",
+          "updatedAt": "2026-11-02T12:00:00.000Z"
+        },
+        {
+          "id": "ch-2",
+          "number": 2,
+          "title": "The Hunter's Lantern",
+          "pages": [
+            { "src": "uploads/ashfall-ronin/cover.svg", "width": 720, "height": 1080 }
+          ],
+          "createdAt": "2026-12-24T18:20:00.000Z",
+          "updatedAt": "2026-12-24T18:20:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "neon-haneul",
+      "title": "Neon Haneul",
+      "altTitle": "Neon Sky",
+      "description": "Haneul runs an illegal radio show from a Seoul rooftop. One night, a caller with her own voice warns her about a signal that arrives in three days — and the city listening in.",
+      "type": "Manhwa",
+      "status": "Ongoing",
+      "genres": ["Sci-Fi", "Romance", "Drama"],
+      "author": "Mina Park",
+      "artist": "Jae Sol",
+      "year": 2026,
+      "language": "English",
+      "cover": "uploads/neon-haneul/cover.svg",
+      "coverWidth": 720,
+      "coverHeight": 1080,
+      "featured": true,
+      "createdAt": "2026-11-10T10:00:00.000Z",
+      "updatedAt": "2026-12-26T08:15:00.000Z",
+      "chapters": [
+        {
+          "id": "ch-1",
+          "number": 1,
+          "title": "Rooftop Signal",
+          "pages": [
+            { "src": "uploads/neon-haneul/cover.svg", "width": 720, "height": 1080 }
+          ],
+          "createdAt": "2026-11-12T15:00:00.000Z",
+          "updatedAt": "2026-11-12T15:00:00.000Z"
+        },
+        {
+          "id": "ch-2",
+          "number": 2,
+          "title": "Frequency 88.9",
+          "pages": [
+            { "src": "uploads/neon-haneul/cover.svg", "width": 720, "height": 1080 }
+          ],
+          "createdAt": "2026-12-26T08:15:00.000Z",
+          "updatedAt": "2026-12-26T08:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "jade-tempest",
+      "title": "Jade Tempest",
+      "altTitle": "Fei Cui Feng Bao",
+      "description": "A young cultivator borrows a sword she cannot control to save a village that fears her. The storm dragon bound inside it has other plans for the mountain.",
+      "type": "Manhua",
+      "status": "Ongoing",
+      "genres": ["Cultivation", "Fantasy", "Action"],
+      "author": "Lin Wanyu",
+      "artist": "Chen Mo",
+      "year": 2025,
+      "language": "English",
+      "cover": "uploads/jade-tempest/cover.svg",
+      "coverWidth": 720,
+      "coverHeight": 1080,
+      "createdAt": "2026-09-20T08:00:00.000Z",
+      "updatedAt": "2026-12-22T14:00:00.000Z",
+      "chapters": [
+        {
+          "id": "ch-1",
+          "number": 1,
+          "title": "Sword Above the Clouds",
+          "pages": [
+            { "src": "uploads/jade-tempest/cover.svg", "width": 720, "height": 1080 }
+          ],
+          "createdAt": "2026-10-03T09:30:00.000Z",
+          "updatedAt": "2026-12-22T14:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "the-last-lighthouse",
+      "title": "The Last Lighthouse",
+      "altTitle": "Keep the Light",
+      "description": "On a coast that no map remembers, an old keeper still lights the tower every night. A visitor arrives with a ledger of every ship that never came home.",
+      "type": "Comics",
+      "status": "Completed",
+      "genres": ["Mystery", "Drama"],
+      "author": "Elias Ward",
+      "artist": "Elias Ward",
+      "year": 2025,
+      "language": "English",
+      "cover": "uploads/the-last-lighthouse/cover.svg",
+      "coverWidth": 720,
+      "coverHeight": 1080,
+      "createdAt": "2025-10-01T09:00:00.000Z",
+      "updatedAt": "2026-12-18T19:40:00.000Z",
+      "chapters": [
+        {
+          "id": "ch-1",
+          "number": 1,
+          "title": "The Light Keeps Watch",
+          "pages": [
+            { "src": "uploads/the-last-lighthouse/cover.svg", "width": 720, "height": 1080 }
+          ],
+          "createdAt": "2025-10-05T09:00:00.000Z",
+          "updatedAt": "2026-12-18T19:40:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "paper-moon-club",
+      "title": "Paper Moon Club",
+      "description": "Two best friends make a pact: one song, one rooftop, every Friday until graduation. Then a scholarship letter arrives and the playlist starts to feel like a countdown.",
+      "type": "Manhwa",
+      "status": "Ongoing",
+      "genres": ["Slice of Life", "Romance", "Drama"],
+      "author": "Sora Lim",
+      "artist": "Sora Lim",
+      "year": 2026,
+      "language": "English",
+      "cover": "uploads/paper-moon-club/cover.svg",
+      "coverWidth": 720,
+      "coverHeight": 1080,
+      "createdAt": "2026-12-01T11:00:00.000Z",
+      "updatedAt": "2026-12-23T17:10:00.000Z",
+      "chapters": [
+        {
+          "id": "ch-1",
+          "number": 1,
+          "title": "Side A, Track 03",
+          "pages": [
+            { "src": "uploads/paper-moon-club/cover.svg", "width": 720, "height": 1080 }
+          ],
+          "createdAt": "2026-12-05T12:00:00.000Z",
+          "updatedAt": "2026-12-05T12:00:00.000Z"
+        },
+        {
+          "id": "ch-2",
+          "number": 2,
+          "title": "The Long Way Home",
+          "pages": [
+            { "src": "uploads/paper-moon-club/cover.svg", "width": 720, "height": 1080 }
+          ],
+          "createdAt": "2026-12-23T17:10:00.000Z",
+          "updatedAt": "2026-12-23T17:10:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "cobalt-bloom",
+      "title": "Cobalt Bloom",
+      "description": "A decommissioned war machine wakes in a field of blue flowers with no memory of the war. A girl in a yellow raincoat teaches it how to grow things instead.",
+      "type": "Manga",
+      "status": "Ongoing",
+      "genres": ["Sci-Fi", "Adventure", "Slice of Life"],
+      "author": "Haru Sato",
+      "artist": "Haru Sato",
+      "year": 2026,
+      "language": "English",
+      "cover": "uploads/cobalt-bloom/cover.svg",
+      "coverWidth": 720,
+      "coverHeight": 1080,
+      "createdAt": "2026-11-21T09:00:00.000Z",
+      "updatedAt": "2026-12-21T16:30:00.000Z",
+      "chapters": [
+        {
+          "id": "ch-1",
+          "number": 1,
+          "title": "The Gardener Wakes",
+          "pages": [
+            { "src": "uploads/cobalt-bloom/cover.svg", "width": 720, "height": 1080 }
+          ],
+          "createdAt": "2026-12-21T16:30:00.000Z",
+          "updatedAt": "2026-12-21T16:30:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "nine-lives-deli",
+      "title": "Nine Lives Deli",
+      "altTitle": "Jiu Ming Xiao Chi",
+      "description": "A three-tailed fox runs a late-night deli where every bowl comes with a small wish. Payment is accepted in secrets, regrets, or one good deed.",
+      "type": "Manhua",
+      "status": "Ongoing",
+      "genres": ["Comedy", "Supernatural", "Slice of Life"],
+      "author": "Su Xiaoyu",
+      "artist": "Su Xiaoyu",
+      "year": 2026,
+      "language": "English",
+      "cover": "uploads/nine-lives-deli/cover.svg",
+      "coverWidth": 720,
+      "coverHeight": 1080,
+      "createdAt": "2026-10-30T10:00:00.000Z",
+      "updatedAt": "2026-12-25T21:05:00.000Z",
+      "chapters": [
+        {
+          "id": "ch-1",
+          "number": 1,
+          "title": "Open After Midnight",
+          "pages": [
+            { "src": "uploads/nine-lives-deli/cover.svg", "width": 720, "height": 1080 }
+          ],
+          "createdAt": "2026-11-04T22:00:00.000Z",
+          "updatedAt": "2026-11-04T22:00:00.000Z"
+        },
+        {
+          "id": "ch-2",
+          "number": 2,
+          "title": "Table for Nine",
+          "pages": [
+            { "src": "uploads/nine-lives-deli/cover.svg", "width": 720, "height": 1080 }
+          ],
+          "createdAt": "2026-12-25T21:05:00.000Z",
+          "updatedAt": "2026-12-25T21:05:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "low-orbit",
+      "title": "Low Orbit",
+      "description": "A courier, a borrowed scooter and a dog in a space helmet take one last delivery across the rings of a dying planet. The package is warmer than it should be.",
+      "type": "Comics",
+      "status": "Ongoing",
+      "genres": ["Sci-Fi", "Adventure"],
+      "author": "Nova Reyes",
+      "artist": "Theo March",
+      "year": 2026,
+      "language": "English",
+      "cover": "uploads/low-orbit/cover.svg",
+      "coverWidth": 720,
+      "coverHeight": 1080,
+      "createdAt": "2026-12-05T09:00:00.000Z",
+      "updatedAt": "2026-12-20T13:20:00.000Z",
+      "chapters": [
+        {
+          "id": "ch-1",
+          "number": 1,
+          "title": "The Long Way Home",
+          "pages": [
+            { "src": "uploads/low-orbit/cover.svg", "width": 720, "height": 1080 }
+          ],
+          "createdAt": "2026-12-20T13:20:00.000Z",
+          "updatedAt": "2026-12-20T13:20:00.000Z"
+        }
+      ]
+    }
+  ]
+}

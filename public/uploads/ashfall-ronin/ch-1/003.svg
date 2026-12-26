@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200" width="800" height="1200">
+  <defs>
+    <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fafafa"/><stop offset=".6" stop-color="#d9d9d9"/><stop offset="1" stop-color="#b9b9b9"/>
+    </linearGradient>
+    <pattern id="tone3" width="9" height="9" patternUnits="userSpaceOnUse">
+      <circle cx="2.5" cy="2.5" r="1.5" fill="#111" opacity=".28"/>
+    </pattern>
+    <pattern id="tone3Light" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#111" opacity=".16"/>
+    </pattern>
+    <clipPath id="rA"><rect x="28" y="28" width="744" height="470"/></clipPath>
+    <clipPath id="rB"><rect x="28" y="518" width="232" height="282"/></clipPath>
+    <clipPath id="rC"><rect x="280" y="518" width="240" height="282"/></clipPath>
+    <clipPath id="rD"><rect x="540" y="518" width="232" height="282"/></clipPath>
+    <clipPath id="rE"><rect x="28" y="820" width="744" height="352"/></clipPath>
+  </defs>
+
+  <rect width="800" height="1200" fill="#f1ede2"/>
+
+  <!-- PANEL A : the cut -->
+  <g clip-path="url(#rA)">
+    <rect x="28" y="28" width="744" height="470" fill="#dcdcdc"/>
+    <g stroke="#111" stroke-width="2.5" opacity=".25">
+      <path d="M28 80 L772 30"/><path d="M28 140 L772 60"/><path d="M120 498 L772 150"/><path d="M360 498 L772 250"/>
+    </g>
+    <!-- giant beast -->
+    <path d="M470 498 Q448 358 520 288 L540 218 L566 274 Q650 234 730 278 L772 240 L772 498 Z" fill="#111"/>
+    <path d="M516 300 L494 220 L552 272 Z" fill="#111"/>
+    <path d="M700 278 L746 208 L760 286 Z" fill="#111"/>
+    <g fill="#f4f0e4">
+      <path d="M584 334 Q602 322 622 332 Q604 344 584 334 Z"/><path d="M664 320 Q684 306 706 320 Q684 334 664 320 Z"/>
+    </g>
+    <g fill="#e33d24">
+      <circle cx="604" cy="333" r="4"/><circle cx="684" cy="320" r="4"/>
+    </g>
+    <path d="M594 404 Q640 380 690 398 M610 422 l34 22 M680 414 l-32 28 M650 446 l-10 30" stroke="#3b3b3b" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+    <!-- slash arcs -->
+    <path d="M60 482 Q300 198 772 58" fill="none" stroke="#e33d24" stroke-width="30" opacity=".3"/>
+    <path d="M60 482 Q300 198 772 58" fill="none" stroke="#e33d24" stroke-width="17"/>
+    <path d="M84 486 Q322 222 772 82" fill="none" stroke="#fff" stroke-width="5"/>
+    <path d="M136 470 Q360 256 772 136" fill="none" stroke="#e33d24" stroke-width="5" opacity=".8"/>
+
+    <!-- ronin mid-slash -->
+    <g fill="#090909">
+      <path d="M84 498 L110 420 L142 424 L130 498 Z"/><path d="M146 498 L164 426 L196 436 L180 498 Z"/>
+      <path d="M96 434 Q84 372 122 336 L180 322 Q216 360 206 430 Z"/>
+      <path d="M122 352 Q170 310 218 322 Q246 344 262 388 L242 406 Q216 364 176 354 Z"/>
+      <circle cx="166" cy="312" r="23"/>
+      <path d="M112 318 Q166 260 224 318 Q190 300 166 300 Q142 302 112 318 Z"/>
+      <path d="M106 354 Q68 340 38 372 Q76 360 114 374 Z"/>
+      <path d="M230 364 L306 404 L300 418 L224 382 Z"/>
+      <path d="M290 392 L422 306 L430 318 L302 410 Z"/>
+    </g>
+    <path d="M286 400 L424 312" fill="none" stroke="#fff" stroke-width="4"/>
+    <path d="M126 340 Q112 380 118 420" fill="none" stroke="#e33d24" stroke-width="3" opacity=".8"/>
+    <!-- debris -->
+    <g fill="#111">
+      <path d="M330 230 l22 -12 l4 20 z"/><path d="M410 168 l18 -10 l6 18 z"/><path d="M540 124 l20 -8 l2 18 z"/>
+      <path d="M276 390 l16 4 l-8 14 z"/><path d="M452 340 l18 6 l-10 14 z"/>
+    </g>
+    <!-- sfx -->
+    <g fill="none" stroke="#111" stroke-width="7" stroke-linecap="round">
+      <path d="M340 144 l26 -26 l10 14"/><path d="M360 176 l34 -14"/><path d="M360 444 l30 6"/>
+    </g>
+    <!-- caption -->
+    <rect x="48" y="418" width="142" height="56" fill="#f4f0e4" stroke="#111" stroke-width="3"/>
+    <text x="62" y="452" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" letter-spacing="2" fill="#111">ONE CUT.</text>
+    <circle cx="700" cy="426" r="7" fill="#e33d24"/>
+  </g>
+  <rect x="28" y="28" width="744" height="470" fill="none" stroke="#111" stroke-width="5"/>
+
+  <!-- PANEL B : sun and torii -->
+  <g clip-path="url(#rB)">
+    <rect x="28" y="518" width="232" height="282" fill="url(#sky3)"/>
+    <circle cx="144" cy="636" r="76" fill="#e33d24" opacity=".18"/>
+    <circle cx="144" cy="636" r="60" fill="#e33d24"/>
+    <rect x="28" y="690" width="232" height="110" fill="url(#tone3Light)"/>
+    <g fill="#141414">
+      <path d="M48 676 Q144 690 240 676 L234 692 Q144 704 54 692 Z"/>
+      <path d="M68 692 L84 692 L82 800 L64 800 Z"/><path d="M204 692 L220 692 L224 800 L206 800 Z"/>
+      <path d="M58 724 Q144 736 230 724 L229 734 Q144 744 59 734 Z"/>
+      <rect x="136" y="726" width="16" height="42"/>
+    </g>
+    <path d="M28 800 V760 Q80 748 130 758 Q190 744 260 760 V800 Z" fill="#181818"/>
+  </g>
+  <rect x="28" y="518" width="232" height="282" fill="none" stroke="#111" stroke-width="5"/>
+
+  <!-- PANEL C : blade and embers -->
+  <g clip-path="url(#rC)">
+    <rect x="280" y="518" width="240" height="282" fill="#1b1b1b"/>
+    <g fill="#e33d24" opacity=".85">
+      <circle cx="304" cy="560" r="5"/><circle cx="470" cy="548" r="4"/><circle cx="498" cy="628" r="3"/>
+      <circle cx="322" cy="716" r="3"/><circle cx="430" cy="746" r="4"/>
+    </g>
+    <!-- blade -->
+    <path d="M260 786 L536 566 L520 548 L248 760 Z" fill="#f2f2f2"/>
+    <path d="M266 772 L518 574" stroke="#888" stroke-width="3"/>
+    <path d="M270 780 L524 566" stroke="#e33d24" stroke-width="3" opacity=".85"/>
+    <path d="M250 762 L268 786" stroke="#555" stroke-width="5"/>
+    <!-- reflection of an eye in the steel -->
+    <ellipse cx="412" cy="678" rx="30" ry="12" fill="#f4f0e4" transform="rotate(-38 412 678)"/>
+    <circle cx="408" cy="674" r="7" fill="#111"/>
+    <circle cx="410" cy="672" r="2.5" fill="#fff"/>
+    <g fill="none" stroke="#555" stroke-width="2.5" opacity=".8">
+      <path d="M310 608 L330 620"/><path d="M346 574 L364 588"/><path d="M460 742 L482 714"/>
+    </g>
+    <text x="400" y="782" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-style="italic" fill="#d8d8d8" text-anchor="middle" letter-spacing="1">still sharp.</text>
+  </g>
+  <rect x="280" y="518" width="240" height="282" fill="none" stroke="#111" stroke-width="5"/>
+
+  <!-- PANEL D : the step -->
+  <g clip-path="url(#rD)">
+    <rect x="540" y="518" width="232" height="282" fill="#d3d3d3"/>
+    <rect x="540" y="518" width="232" height="282" fill="url(#tone3Light)"/>
+    <path d="M540 762 Q650 738 772 758 V800 H540 Z" fill="#b5b5b5"/>
+    <path d="M540 762 Q650 738 772 758" fill="none" stroke="#111" stroke-width="4"/>
+    <path d="M614 500 L704 500 L684 678 L648 676 Z" fill="#333"/>
+    <path d="M652 680 L704 682 L724 742 Q700 770 650 760 L636 730 Z" fill="#111"/>
+    <path d="M646 710 L712 706 L720 728 L650 734 Z" fill="#e9e5da"/>
+    <g fill="#f1ede2" opacity=".85">
+      <circle cx="586" cy="752" r="20"/><circle cx="626" cy="776" r="14"/><circle cx="752" cy="760" r="18"/>
+    </g>
+    <g fill="#e33d24">
+      <circle cx="586" cy="656" r="4"/><circle cx="742" cy="624" r="3"/><circle cx="566" cy="700" r="3"/>
+    </g>
+    <g stroke="#111" stroke-width="3" opacity=".5">
+      <path d="M556 570 L604 548"/><path d="M560 606 L616 580"/>
+    </g>
+  </g>
+  <rect x="540" y="518" width="232" height="282" fill="none" stroke="#111" stroke-width="5"/>
+
+  <!-- PANEL E : walking on -->
+  <g clip-path="url(#rE)">
+    <rect x="28" y="820" width="744" height="352" fill="url(#sky3)"/>
+    <circle cx="404" cy="984" r="166" fill="#e33d24" opacity=".15"/>
+    <circle cx="404" cy="984" r="122" fill="#e33d24"/>
+    <g fill="none" stroke="#888" stroke-width="3" opacity=".45">
+      <path d="M80 916 Q200 898 320 914"/><path d="M500 896 Q620 880 740 896"/>
+    </g>
+    <!-- far city -->
+    <g fill="#a9a9a9">
+      <path d="M28 1084 V1010 H64 V982 H86 V1030 H128 V966 H152 V1024 H200 V1084 Z"/>
+      <path d="M560 1084 V1018 H604 V976 H630 V1032 H668 V996 H704 V1044 H742 V1008 H772 V1084 Z"/>
+    </g>
+    <rect x="28" y="990" width="744" height="100" fill="url(#tone3Light)"/>
+    <!-- torii -->
+    <g fill="#171717">
+      <path d="M514 1014 Q598 1024 682 1014 L678 1026 Q598 1034 518 1026 Z"/>
+      <path d="M530 1028 L542 1028 L540 1084 L526 1084 Z"/><path d="M654 1028 L666 1028 L670 1084 L656 1084 Z"/>
+      <path d="M522 1046 Q598 1054 674 1046 L673 1054 Q598 1060 523 1054 Z"/>
+    </g>
+    <!-- ground -->
+    <path d="M28 1172 V1090 Q220 1060 418 1078 Q600 1060 772 1088 V1172 Z" fill="#1a1a1a"/>
+    <path d="M28 1120 Q210 1092 408 1104 Q600 1090 772 1118" fill="none" stroke="#4a4a4a" stroke-width="3"/>
+    <!-- ronin walking away -->
+    <g fill="#070707">
+      <ellipse cx="378" cy="1082" rx="52" ry="8" opacity=".5"/>
+      <path d="M362 1080 L367 1020 L380 1020 L377 1080 Z"/><path d="M386 1080 L392 1020 L404 1022 L400 1080 Z"/>
+      <path d="M350 1022 Q340 978 358 952 L382 934 L406 952 Q420 986 404 1024 Z"/>
+      <path d="M354 956 Q322 936 300 962 Q330 952 356 970 Z"/>
+      <circle cx="382" cy="928" r="17"/>
+      <path d="M342 932 Q382 888 422 932 Q402 920 382 920 Q362 920 342 932 Z"/>
+      <path d="M402 954 L438 992 L432 1000 L394 970 Z"/>
+      <path d="M424 982 L480 920 L486 926 L430 990 Z"/>
+    </g>
+    <!-- long shadow -->
+    <path d="M366 1084 L300 1172 H420 L392 1084 Z" fill="#000" opacity=".55"/>
+    <!-- embers -->
+    <g fill="#e33d24">
+      <circle cx="310" cy="978" r="4"/><circle cx="488" cy="952" r="3"/><circle cx="262" cy="1044" r="4"/><circle cx="552" cy="1010" r="3"/>
+      <circle cx="448" cy="1052" r="3"/><circle cx="190" cy="984" r="3"/><circle cx="652" cy="948" r="3"/>
+    </g>
+    <!-- caption -->
+    <rect x="520" y="1102" width="232" height="58" fill="#f4f0e4" stroke="#111" stroke-width="3"/>
+    <text x="636" y="1128" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" letter-spacing="1.6" text-anchor="middle" fill="#111">TO BE CONTINUED.</text>
+    <text x="636" y="1148" font-family="Georgia, 'Times New Roman', serif" font-size="12" font-style="italic" letter-spacing="1" text-anchor="middle" fill="#444">Ashfall Ronin · Chapter 01 end</text>
+    <!-- next teaser -->
+    <rect x="48" y="1118" width="226" height="36" fill="#111" stroke="#f4f0e4" stroke-width="2"/>
+    <text x="64" y="1141" font-family="Georgia, 'Times New Roman', serif" font-size="14" font-weight="700" letter-spacing="1.4" fill="#f4f0e4">NEXT — THE HUNTER'S LANTERN</text>
+  </g>
+  <rect x="28" y="820" width="744" height="352" fill="none" stroke="#111" stroke-width="5"/>
+
+  <text x="760" y="1190" font-family="Georgia, 'Times New Roman', serif" font-size="13" font-style="italic" fill="#666" text-anchor="end">Ashfall Ronin · page 03</text>
+</svg>
