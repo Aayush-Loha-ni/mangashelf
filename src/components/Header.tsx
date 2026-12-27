@@ -31,7 +31,7 @@ function applyTheme(theme: Theme): void {
     // Theme just will not persist if storage is blocked.
   }
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', theme === 'light' ? '#f4f1e9' : '#0c0d0f');
+  if (meta) meta.setAttribute('content', theme === 'light' ? '#f4f4f1' : '#0a0c10');
 }
 
 export function Header() {

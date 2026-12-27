@@ -30,10 +30,6 @@
   font-style: normal;
 }
 
-[data-theme='light'] .field em {
-  color: #b83324;
-}
-
 .field small {
   color: var(--faint);
   font-size: 0.7rem;
@@ -1334,7 +1330,7 @@ button.genre-chip:hover:not(:disabled) {
   left: 50%;
   width: 480px;
   height: 260px;
-  background: radial-gradient(closest-side, rgba(92, 214, 156, 0.2), transparent);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--green) 20%, transparent), transparent);
   pointer-events: none;
   transform: translateX(-50%);
 }
@@ -1357,9 +1353,13 @@ button.genre-chip:hover:not(:disabled) {
 }
 
 .success-mark.is-live {
-  background: #47c98d;
-  color: #071b11;
-  box-shadow: 0 16px 34px rgba(92, 214, 156, 0.28);
+  background: var(--green);
+  color: var(--accent-ink);
+  box-shadow: 0 16px 34px color-mix(in srgb, var(--green) 28%, transparent);
+}
+
+[data-theme='light'] .success-mark.is-live {
+  color: #ffffff;
 }
 
 .success-card .eyebrow {

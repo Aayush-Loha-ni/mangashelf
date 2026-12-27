@@ -3,13 +3,13 @@
    ========================================================= */
 
 .reader {
-  --reader-bg: #090a0c;
-  --reader-fg: #f2efe8;
-  --reader-muted: #989eaa;
-  --reader-panel: rgba(16, 18, 22, 0.94);
-  --reader-line: rgba(255, 255, 255, 0.11);
-  --reader-soft: rgba(255, 255, 255, 0.07);
-  --reader-pill: rgba(10, 11, 14, 0.8);
+  --reader-bg: #08090c;
+  --reader-fg: #f2f2ee;
+  --reader-muted: #9aa1ad;
+  --reader-panel: rgba(14, 17, 22, 0.94);
+  --reader-line: rgba(255, 255, 255, 0.1);
+  --reader-soft: rgba(255, 255, 255, 0.06);
+  --reader-pill: rgba(9, 11, 15, 0.8);
 
   position: fixed;
   inset: 0;
@@ -29,13 +29,13 @@
 }
 
 .reader[data-bg='paper'] {
-  --reader-bg: #e8e1d3;
-  --reader-fg: #191a1d;
-  --reader-muted: #5f5b53;
-  --reader-panel: rgba(247, 243, 234, 0.96);
-  --reader-line: rgba(25, 22, 16, 0.15);
-  --reader-soft: rgba(25, 22, 16, 0.07);
-  --reader-pill: rgba(247, 243, 234, 0.9);
+  --reader-bg: #ecebe6;
+  --reader-fg: #12151a;
+  --reader-muted: #5a616d;
+  --reader-panel: rgba(250, 250, 248, 0.96);
+  --reader-line: rgba(18, 21, 26, 0.14);
+  --reader-soft: rgba(18, 21, 26, 0.07);
+  --reader-pill: rgba(250, 250, 248, 0.9);
 }
 
 .reader kbd {

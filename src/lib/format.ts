@@ -20,25 +20,25 @@ export const TYPE_META: Record<
   Manga: {
     label: 'Manga',
     short: 'Manga',
-    color: '#ff6b4a',
+    color: '#e9674a',
     blurb: 'Japanese-rooted stories, often read right to left.',
   },
   Manhwa: {
     label: 'Manhwa',
     short: 'Manhwa',
-    color: '#b79bff',
+    color: '#9c8bf2',
     blurb: 'Korean comics, usually built for vertical scroll.',
   },
   Manhua: {
     label: 'Manhua',
     short: 'Manhua',
-    color: '#52d6b5',
+    color: '#2fc29c',
     blurb: 'Chinese comics, from cultivation epics to slice of life.',
   },
   Comics: {
     label: 'Comics',
     short: 'Comics',
-    color: '#ffc24b',
+    color: '#e3a63c',
     blurb: 'Western-style comics, graphic novels and everything between.',
   },
 };

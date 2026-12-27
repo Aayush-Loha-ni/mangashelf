@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0c0d0f" />
+    <meta name="theme-color" content="#0a0c10" />
     <meta
       name="description"
       content="Panel is a fan-made library of original manga, manhwa, manhua and comics. Read free, or publish your own straight from GitHub."
@@ -17,14 +17,14 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>Panel — Fan-made comics, panel by panel.</title>
     <script>
-      // Set the saved theme before first paint to avoid a bright flash.
+      // Set the theme before first paint: saved choice first, otherwise the system preference.
       try {
         var saved = localStorage.getItem('panel:theme');
-        if (saved === 'light' || saved === 'dark') {
-          document.documentElement.dataset.theme = saved;
-          var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', saved === 'light' ? '#f4f1e9' : '#0c0d0f');
-        }
+        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var theme = saved === 'light' || saved === 'dark' ? saved : prefersLight ? 'light' : 'dark';
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#f4f4f1' : '#0a0c10');
       } catch (e) {}
     </script>
   </head>

@@ -39,7 +39,7 @@
 
 .logo-mark {
   display: block;
-  filter: drop-shadow(0 6px 14px rgba(255, 91, 61, 0.2));
+  filter: drop-shadow(0 6px 14px color-mix(in srgb, var(--accent) 26%, transparent));
 }
 
 .logo-word {
@@ -968,12 +968,22 @@
   width: 88%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 91, 61, 0.45), rgba(255, 91, 61, 0.1) 45%, transparent 70%);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent) 40%, transparent),
+    color-mix(in srgb, var(--accent) 10%, transparent) 45%,
+    transparent 70%
+  );
   filter: blur(34px);
 }
 
 [data-theme='light'] .hero-stage-glow {
-  background: radial-gradient(circle, rgba(227, 71, 42, 0.34), rgba(255, 194, 75, 0.16) 45%, transparent 70%);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent) 26%, transparent),
+    color-mix(in srgb, var(--accent) 8%, transparent) 45%,
+    transparent 70%
+  );
 }
 
 .hero-grid-mark {
@@ -1145,9 +1155,9 @@
   z-index: 5;
   padding: 12px 15px;
   border-radius: 50% 46% 52% 48% / 48% 52% 46% 54%;
-  background: var(--lime);
-  color: #11130a;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  background: var(--sticker-bg);
+  color: var(--sticker-ink);
+  box-shadow: var(--shadow-md);
   font-family: var(--font-display);
   font-size: 0.76rem;
   font-weight: 750;
@@ -1509,10 +1519,6 @@
   );
 }
 
-[data-theme='light'] .pick-feature::after {
-  background: linear-gradient(100deg, rgba(251, 250, 246, 0.97) 20%, rgba(251, 250, 246, 0.86) 60%, rgba(251, 250, 246, 0.7));
-}
-
 .pick-feature-cover {
   position: relative;
   justify-self: center;
@@ -1620,7 +1626,7 @@
 }
 
 [data-theme='light'] .pick-row-number {
-  color: color-mix(in srgb, var(--type-color, var(--accent)) 58%, #1c1408);
+  color: color-mix(in srgb, var(--type-color, var(--accent)) 58%, var(--text));
 }
 
 .pick-row-cover {
@@ -1835,7 +1841,7 @@
 }
 
 [data-theme='light'] .format-tile:hover .format-link {
-  color: color-mix(in srgb, var(--type-color) 58%, #1c1408);
+  color: color-mix(in srgb, var(--type-color) 58%, var(--text));
 }
 
 /* ---------- Home: creator call to action ---------- */
@@ -1951,8 +1957,8 @@
   padding: 14px 16px;
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 18px;
-  background: #101216;
-  color: #f4f1e9;
+  background: #0e1116;
+  color: #f4f4f0;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
   transform: rotate(-1.2deg);
 }
@@ -2024,7 +2030,7 @@
 
 .commit-line strong {
   display: block;
-  color: #f4f1e9;
+  color: #f4f4f0;
   font-family: var(--font-body);
   font-size: 0.81rem;
   font-weight: 600;
