@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useAppActions } from '../context/AppActionsContext';
 import { cx } from '../lib/format';
+import { KoFiButton } from './KoFiButton';
 import { Logo } from './Logo';
 
 type Theme = 'dark' | 'light';
@@ -107,6 +108,7 @@ export function Header() {
             <span>Search</span>
             <kbd>/</kbd>
           </button>
+          <KoFiButton className="header-kofi" />
           <button
             type="button"
             className="icon-button desktop-theme"
@@ -164,6 +166,7 @@ export function Header() {
               {theme === 'dark' ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
               {theme === 'dark' ? 'Light theme' : 'Dark theme'}
             </button>
+            <KoFiButton className="mobile-kofi" />
           </div>
         </div>
       )}

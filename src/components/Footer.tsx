@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Github } from 'lucide-react';
 import { useGitHub } from '../context/GitHubContext';
+import { KoFiButton } from './KoFiButton';
 import { Logo } from './Logo';
 
 export function Footer() {
@@ -17,6 +18,7 @@ export function Footer() {
             A home for original manga, manhwa, manhua and comics. Only upload work you made or have
             permission to share.
           </p>
+          <KoFiButton className="footer-kofi" />
         </div>
 
         <div className="footer-col">
