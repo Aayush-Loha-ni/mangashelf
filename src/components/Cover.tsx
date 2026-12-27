@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ImageOff } from 'lucide-react';
 import { assetUrl, cx } from '../lib/format';
 
@@ -11,10 +11,17 @@ interface CoverProps {
 
 export function Cover({ src, alt, className, eager }: CoverProps) {
   const [status, setStatus] = useState<'loading' | 'loaded' | 'error'>('loading');
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const url = assetUrl(src);
 
   useEffect(() => {
     setStatus('loading');
-  }, [src]);
+    const img = imgRef.current;
+    // A cached image can finish before the load handler runs. Check it here.
+    if (img?.complete) {
+      setStatus(img.naturalWidth > 0 ? 'loaded' : 'error');
+    }
+  }, [url]);
 
   return (
     <div className={cx('cover', className)} data-state={status}>
@@ -25,7 +32,8 @@ export function Cover({ src, alt, className, eager }: CoverProps) {
         </div>
       ) : (
         <img
-          src={assetUrl(src)}
+          ref={imgRef}
+          src={url}
           alt={alt}
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"

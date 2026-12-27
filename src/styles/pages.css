@@ -536,6 +536,14 @@
   color: var(--red);
 }
 
+[data-theme='light'] .rating-badge.rating-teen {
+  color: color-mix(in srgb, var(--amber) 80%, var(--text));
+}
+
+[data-theme='light'] .rating-badge.rating-mature {
+  color: color-mix(in srgb, var(--red) 80%, var(--text));
+}
+
 .series-info h1 {
   margin-bottom: 8px;
   font-size: clamp(2.7rem, 5.2vw, 4.7rem);
@@ -772,7 +780,7 @@
   padding: 2px 7px;
   border-radius: 999px;
   background: var(--accent-soft);
-  color: var(--accent);
+  color: color-mix(in srgb, var(--accent) 76%, var(--text));
   font-size: 0.6rem;
   font-weight: 750;
   letter-spacing: 0.04em;
@@ -794,7 +802,7 @@
   padding: 5px 9px;
   border-radius: 999px;
   background: var(--accent-soft);
-  color: var(--accent);
+  color: color-mix(in srgb, var(--accent) 76%, var(--text));
   font-size: 0.63rem;
   font-weight: 700;
   letter-spacing: 0.04em;

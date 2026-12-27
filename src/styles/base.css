@@ -813,7 +813,7 @@ button.chip:hover {
   padding: 1px 7px;
   border-radius: 999px;
   background: var(--accent-soft);
-  color: var(--accent);
+  color: color-mix(in srgb, var(--accent) 76%, var(--text));
   font-size: 0.64rem;
   font-weight: 700;
   line-height: 1.5;

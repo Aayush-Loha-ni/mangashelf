@@ -805,17 +805,29 @@ interface ReaderImageProps {
 
 function ReaderImage({ page, index, eager = false, paged = false, alt }: ReaderImageProps) {
   const [state, setState] = useState<'loading' | 'loaded' | 'error'>('loading');
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const url = assetUrl(page.src);
+
+  useEffect(() => {
+    setState('loading');
+    const img = imgRef.current;
+    // A cached page can finish before the load handler runs. Check it here.
+    if (img?.complete) {
+      setState(img.naturalWidth > 0 ? 'loaded' : 'error');
+    }
+  }, [url]);
 
   return (
     <>
       <img
+        ref={imgRef}
         className={cx(
           'reader-img',
           paged && 'is-paged',
           state === 'loaded' && 'is-loaded',
           state === 'error' && 'is-error',
         )}
-        src={assetUrl(page.src)}
+        src={url}
         width={page.width}
         height={page.height}
         alt={state === 'error' ? '' : alt}
