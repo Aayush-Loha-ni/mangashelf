@@ -158,6 +158,10 @@
   text-transform: uppercase;
 }
 
+[data-theme='dark'] .genre-filter-label {
+  color: var(--muted);
+}
+
 .genre-filter-row .chip-row {
   min-width: 0;
   gap: 7px;
