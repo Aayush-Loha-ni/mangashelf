@@ -8,7 +8,7 @@ export function NotFoundPage() {
       <h1 className="sr-only">Page not found</h1>
       <EmptyState
         icon={<Compass size={28} aria-hidden="true" />}
-        title="This panel is blank."
+        title="This shelf is empty."
         text="The page you were looking for does not exist. Head back home or browse the library for your next read."
         action={
           <div className="not-found-actions">
