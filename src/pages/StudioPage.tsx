@@ -27,7 +27,7 @@ import {
 } from '../lib/format';
 
 export function StudioPage() {
-  const { isConnected, config, repoUrl } = useGitHub();
+  const { isConnected, config, repoUrl, publisher } = useGitHub();
   const { library } = useLibrary();
   const { openConnect } = useAppActions();
 
@@ -94,6 +94,11 @@ export function StudioPage() {
               {config.owner}/{config.repo} <ExternalLink size={13} aria-hidden="true" />
             </a>
             <code>{config.branch}</code>
+            {publisher && (
+              <span className="studio-publisher">
+                Publishing as <strong>@{publisher}</strong>
+              </span>
+            )}
           </span>
           <button type="button" className="text-link" onClick={openConnect}>
             Change connection
@@ -138,6 +143,7 @@ export function StudioPage() {
                       {item.genres.length > 0 ? item.genres.join(' · ') : 'No genres yet'}
                     </p>
                     <div className="studio-row-meta">
+                      {item.publishedBy && <span>@{item.publishedBy}</span>}
                       <span>{pluralize(item.chapters.length, 'chapter')}</span>
                       <span>{pluralize(totalPages(item), 'page')}</span>
                       <span>Updated {timeAgo(item.updatedAt)}</span>

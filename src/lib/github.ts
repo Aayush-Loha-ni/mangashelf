@@ -140,6 +140,12 @@ async function api<T>(
   return (await response.json()) as T;
 }
 
+/** Return the GitHub login of the token owner. It is unique and serves as the publisher username. */
+export async function fetchViewerLogin(token: string): Promise<string> {
+  const user = await api<GitHubUser>('/user', token, {}, 'verify');
+  return user.login;
+}
+
 /** Check the token, repository and branch before saving a connection. */
 export async function verifyRepo(config: RepoConfig, token: string): Promise<VerifiedRepo> {
   const owner = config.owner.trim();

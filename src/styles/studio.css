@@ -360,6 +360,39 @@
   color: var(--accent);
 }
 
+.studio-publisher {
+  color: var(--muted);
+}
+
+.studio-publisher strong {
+  color: var(--text-soft);
+  font-weight: 600;
+}
+
+.publisher-strip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 18px;
+  padding: 11px 15px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.81rem;
+  line-height: 1.5;
+}
+
+.publisher-strip svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.publisher-strip strong {
+  color: var(--text);
+  font-weight: 650;
+}
+
 .studio-stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

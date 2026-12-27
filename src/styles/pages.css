@@ -569,6 +569,18 @@
   font-weight: 600;
 }
 
+.series-publisher {
+  margin: -10px 0 16px;
+  color: var(--muted);
+  font-size: 0.79rem;
+  line-height: 1.5;
+}
+
+.series-publisher strong {
+  color: var(--text-soft);
+  font-weight: 600;
+}
+
 .series-genres {
   display: flex;
   flex-wrap: wrap;

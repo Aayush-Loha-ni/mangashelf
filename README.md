@@ -15,13 +15,14 @@ Panel is a minimalist comics library and creator studio for fan-made **manga, ma
 - Immersive reader with scroll mode, paged mode, single or double page layout, right-to-left reading, three backgrounds, keyboard shortcuts, progress saving, chapter author notes and fullscreen
 - Your shelf with saved series, reading statuses (Reading, Plan to read, On hold, Completed, Dropped), reading history and reading progress
 - Creator Studio to publish a new series, add chapters with optional author notes, set a content rating, edit details, replace a cover or delete a series
+- Publisher usernames: every new series is signed with the GitHub username of the account that published it, and later edits and chapters keep that username
 - Dark and light themes, responsive layout, and an original demo library of 8 series
 
 ## How publishing works
 
 1. Open **Studio** and connect your GitHub account with a fine-grained personal access token (see below).
 2. Add a cover, story details and chapter pages. Panel compresses images in the browser and shows you a preview.
-3. Press publish. Panel uses the GitHub Git Data API to upload the files, update `public/library.json` and create **one commit** on your branch.
+3. Press publish. Panel uses the GitHub Git Data API to upload the files, update `public/library.json` and create **one commit** on your branch. New series store `publishedBy`, the GitHub login of the token owner. That login is unique, so each creator's work is grouped under one username.
 4. The GitHub Actions workflow in `.github/workflows/deploy.yml` rebuilds the site and GitHub Pages puts it live. The success screen waits for the new `library.json` to appear, then links straight to the published series or chapter.
 
 ### Connecting GitHub (one-time setup)

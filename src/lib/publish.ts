@@ -39,6 +39,8 @@ export interface CleanSeriesFields {
 
 export interface NewSeriesInput {
   fields: CleanSeriesFields;
+  /** GitHub login of the publisher. Stored once, on first publish. */
+  username: string;
   cover: PreparedImage;
   chapterNumber: number;
   chapterTitle: string;
@@ -142,6 +144,7 @@ export async function buildCreateSeriesCommit(
   const series: Series = {
     id: seriesId,
     ...input.fields,
+    publishedBy: input.username,
     cover: coverPath,
     coverWidth: input.cover.width,
     coverHeight: input.cover.height,

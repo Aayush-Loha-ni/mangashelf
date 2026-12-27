@@ -7,15 +7,19 @@ import {
   type ReactNode,
 } from 'react';
 import type { RepoConfig } from '../types';
-import { verifyRepo, type VerifiedRepo } from '../lib/github';
+import { fetchViewerLogin, verifyRepo, type VerifiedRepo } from '../lib/github';
 
 const REPO_KEY = 'panel:repo-config';
 const TOKEN_KEY = 'panel:github-token';
+const PUBLISHER_KEY = 'panel:publisher';
 
 interface GitHubContextValue {
   config: RepoConfig;
   token: string | null;
   isConnected: boolean;
+  /** GitHub login of the connected account. New works are published under it. */
+  publisher: string | null;
+  resolvePublisher: () => Promise<string>;
   repoUrl: string;
   actionsUrl: string;
   connect: (input: RepoConfig & { token: string }) => Promise<VerifiedRepo>;
@@ -66,9 +70,28 @@ function savedToken(): string | null {
   }
 }
 
+function savedPublisher(): string | null {
+  try {
+    const existing = localStorage.getItem(PUBLISHER_KEY);
+    return existing && existing.trim() ? existing.trim() : null;
+  } catch {
+    return null;
+  }
+}
+
+function storePublisher(login: string | null) {
+  try {
+    if (login) localStorage.setItem(PUBLISHER_KEY, login);
+    else localStorage.removeItem(PUBLISHER_KEY);
+  } catch {
+    // Private browsing can block storage; the username still works for this page.
+  }
+}
+
 export function GitHubProvider({ children }: { children: ReactNode }) {
   const [config, setConfig] = useState<RepoConfig>(defaultConfig);
   const [token, setToken] = useState<string | null>(savedToken);
+  const [publisher, setPublisher] = useState<string | null>(savedPublisher);
 
   const connect = useCallback(async (input: RepoConfig & { token: string }): Promise<VerifiedRepo> => {
     const nextConfig: RepoConfig = {
@@ -86,6 +109,8 @@ export function GitHubProvider({ children }: { children: ReactNode }) {
     } catch {
       // Private browsing can block storage; the connection still works for this page.
     }
+    setPublisher(verified.login);
+    storePublisher(verified.login);
     setConfig(nextConfig);
     setToken(nextToken);
     return verified;
@@ -98,15 +123,36 @@ export function GitHubProvider({ children }: { children: ReactNode }) {
       // Ignore storage errors.
     }
     setToken(null);
+    setPublisher(null);
+    storePublisher(null);
   }, []);
+
+  const resolvePublisher = useCallback(async (): Promise<string> => {
+    if (publisher) return publisher;
+    if (!token) throw new Error('Connect GitHub before publishing.');
+    const login = await fetchViewerLogin(token);
+    setPublisher(login);
+    storePublisher(login);
+    return login;
+  }, [publisher, token]);
 
   const isConnected = Boolean(token && config.owner && config.repo);
   const repoUrl = `https://github.com/${config.owner}/${config.repo}`;
   const actionsUrl = `${repoUrl}/actions`;
 
   const value = useMemo<GitHubContextValue>(
-    () => ({ config, token, isConnected, repoUrl, actionsUrl, connect, disconnect }),
-    [config, token, isConnected, repoUrl, actionsUrl, connect, disconnect],
+    () => ({
+      config,
+      token,
+      isConnected,
+      publisher,
+      resolvePublisher,
+      repoUrl,
+      actionsUrl,
+      connect,
+      disconnect,
+    }),
+    [config, token, isConnected, publisher, resolvePublisher, repoUrl, actionsUrl, connect, disconnect],
   );
 
   return <GitHubContext.Provider value={value}>{children}</GitHubContext.Provider>;

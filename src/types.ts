@@ -54,6 +54,8 @@ export interface Series {
   genres: string[];
   author: string;
   artist: string;
+  /** GitHub login of the account that first published the series. */
+  publishedBy?: string;
   year?: number;
   language?: string;
   rating?: SeriesRating;

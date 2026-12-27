@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   AlertCircle,
   ArrowLeft,
+  AtSign,
   ImagePlus,
   Info,
   Loader2,
@@ -101,7 +102,7 @@ function SeriesForm() {
   const isEdit = Boolean(seriesId);
   const navigate = useNavigate();
   const { library, applyLibrary, waitForLiveLibrary } = useLibrary();
-  const { config, token, isConnected, actionsUrl } = useGitHub();
+  const { config, token, isConnected, actionsUrl, publisher, resolvePublisher } = useGitHub();
 
   const existing = isEdit && seriesId ? library?.series.find((item) => item.id === seriesId) || null : null;
 
@@ -225,6 +226,7 @@ function SeriesForm() {
       const now = new Date().toISOString();
       const clean = toCleanFields(fields);
       let plan: CommitPlan;
+      let publishedAs: string | null = null;
 
       if (isEdit) {
         if (!existing) {
@@ -239,10 +241,12 @@ function SeriesForm() {
           showError('Add a cover image.');
           return;
         }
+        publishedAs = await resolvePublisher();
         plan = await buildCreateSeriesCommit(
           library,
           {
             fields: clean,
+            username: publishedAs,
             cover,
             chapterNumber: Number(chapterNumber),
             chapterTitle,
@@ -269,7 +273,7 @@ function SeriesForm() {
         heading: isEdit ? 'Details saved.' : 'Your series is on its way.',
         description: isEdit
           ? 'The updated details are committed to your library. Sit tight while GitHub Pages publishes the change.'
-          : 'The cover, first chapter and library entry went to GitHub in one commit. Sit tight while GitHub Pages publishes your series.',
+          : `The cover, first chapter and library entry went to GitHub in one commit under @${publishedAs}. Sit tight while GitHub Pages publishes your series.`,
         commitUrl: commit.commitUrl,
         openTo: `/series/${plan.seriesId}`,
         openLabel: isEdit ? 'Open series' : 'Open your series',
@@ -357,6 +361,31 @@ function SeriesForm() {
             ? 'Update how this series appears in the library. Changes go live after the next Pages build.'
             : 'Add a cover, story details and the first chapter. Panel compresses the images and commits everything to GitHub in one go.'}
         </p>
+      </div>
+
+      <div className="container">
+        <div className="publisher-strip">
+          <AtSign size={16} aria-hidden="true" />
+          {isEdit ? (
+            existing?.publishedBy ? (
+              <span>
+                Published by <strong>@{existing.publishedBy}</strong>. Editing keeps this username.
+              </span>
+            ) : (
+              <span>This series was published before usernames, so it has no publisher username.</span>
+            )
+          ) : publisher ? (
+            <span>
+              Publishing as <strong>@{publisher}</strong>. Every series you publish uses this GitHub
+              username.
+            </span>
+          ) : (
+            <span>
+              Your GitHub username becomes your unique creator username when you publish your first
+              series.
+            </span>
+          )}
+        </div>
       </div>
 
       <form className="container studio-form" onSubmit={handleSubmit} noValidate>

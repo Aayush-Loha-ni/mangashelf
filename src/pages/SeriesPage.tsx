@@ -222,6 +222,12 @@ export function SeriesPage() {
             )}
           </p>
 
+          {series.publishedBy && (
+            <p className="series-publisher">
+              Published by <strong>@{series.publishedBy}</strong>
+            </p>
+          )}
+
           <div className="series-genres">
             {series.genres.map((genre) => (
               <Link
@@ -399,6 +405,12 @@ export function SeriesPage() {
                   <dt>Artist</dt>
                   <dd>{series.artist}</dd>
                 </div>
+                {series.publishedBy && (
+                  <div>
+                    <dt>Publisher</dt>
+                    <dd>@{series.publishedBy}</dd>
+                  </div>
+                )}
                 <div>
                   <dt>Format</dt>
                   <dd>{series.type}</dd>
