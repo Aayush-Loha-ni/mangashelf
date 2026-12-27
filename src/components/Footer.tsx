@@ -52,7 +52,7 @@ export function Footer() {
       </div>
 
       <div className="container footer-bottom">
-        <span>© 2026 Panel. Stories belong to their creators.</span>
+        <span>© 2026 MangaShelf. Stories belong to their creators.</span>
         <span className="footer-bottom-note">Made for fan-made stories.</span>
       </div>
     </footer>

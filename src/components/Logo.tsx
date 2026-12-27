@@ -20,10 +20,10 @@ export function LogoMark({ size = 34 }: { size?: number }) {
 
 export function Logo() {
   return (
-    <Link to="/" className="logo" aria-label="Panel home">
+    <Link to="/" className="logo" aria-label="MangaShelf home">
       <LogoMark />
       <span className="logo-word">
-        panel<span className="logo-dot">.</span>
+        mangashelf<span className="logo-dot">.</span>
       </span>
     </Link>
   );

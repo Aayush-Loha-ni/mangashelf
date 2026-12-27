@@ -195,7 +195,7 @@ export function ConnectDialog({ open, onClose }: ConnectDialogProps) {
                   type="text"
                   value={repo}
                   onChange={(event) => setRepo(event.target.value)}
-                  placeholder="panel"
+                  placeholder="mangashelf"
                   autoComplete="off"
                   spellCheck={false}
                   disabled={busy}
