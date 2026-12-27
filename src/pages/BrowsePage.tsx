@@ -4,7 +4,7 @@ import { Search, X } from 'lucide-react';
 import { useLibrary } from '../context/LibraryContext';
 import { EmptyState } from '../components/EmptyState';
 import { SeriesCard } from '../components/SeriesCard';
-import { allGenres, cx, getLibraryTotals } from '../lib/format';
+import { allGenres, allPublishers, cx, getLibraryTotals } from '../lib/format';
 import {
   SERIES_RATINGS,
   SERIES_STATUSES,
@@ -60,9 +60,11 @@ export function BrowsePage() {
   const statusFilter = parseStatus(searchParams.get('status'));
   const ratingFilter = parseRating(searchParams.get('rating'));
   const genreFilter = searchParams.get('genre') || '';
+  const publisherFilter = searchParams.get('publisher') || '';
   const sortBy = parseSort(searchParams.get('sort'));
 
   const genres = useMemo(() => (library ? allGenres(library) : []), [library]);
+  const publishers = useMemo(() => (library ? allPublishers(library) : []), [library]);
   const totals = useMemo(() => (library ? getLibraryTotals(library) : null), [library]);
 
   const results = useMemo(() => {
@@ -78,12 +80,19 @@ export function BrowsePage() {
       ) {
         return false;
       }
+      if (
+        publisherFilter &&
+        (series.publishedBy || '').toLowerCase() !== publisherFilter.toLowerCase()
+      ) {
+        return false;
+      }
       if (tokens.length > 0) {
         const haystack = [
           series.title,
           series.altTitle || '',
           series.author,
           series.artist,
+          series.publishedBy || '',
           series.type,
           series.rating || '',
           series.genres.join(' '),
@@ -96,7 +105,7 @@ export function BrowsePage() {
       return true;
     });
     return sortSeries(filtered, sortBy);
-  }, [library, query, typeFilter, statusFilter, ratingFilter, genreFilter, sortBy]);
+  }, [library, query, typeFilter, statusFilter, ratingFilter, genreFilter, publisherFilter, sortBy]);
 
   if (!library) return null;
 
@@ -112,7 +121,13 @@ export function BrowsePage() {
   };
 
   const hasFilters = Boolean(
-    query || typeFilter || statusFilter || ratingFilter || genreFilter || sortBy !== 'updated',
+    query ||
+      typeFilter ||
+      statusFilter ||
+      ratingFilter ||
+      genreFilter ||
+      publisherFilter ||
+      sortBy !== 'updated',
   );
 
   return (
@@ -245,6 +260,36 @@ export function BrowsePage() {
             </div>
           </div>
         )}
+
+        {publishers.length > 0 && (
+          <div className="genre-filter-row">
+            <span className="genre-filter-label">Publishers</span>
+            <div className="chip-row">
+              <button
+                type="button"
+                className={cx('chip', !publisherFilter && 'is-active')}
+                aria-pressed={!publisherFilter}
+                onClick={() => updateParam('publisher', null)}
+              >
+                All publishers
+              </button>
+              {publishers.slice(0, 14).map((publisher) => {
+                const active = publisherFilter.toLowerCase() === publisher.toLowerCase();
+                return (
+                  <button
+                    key={publisher}
+                    type="button"
+                    className={cx('chip', active && 'is-active')}
+                    aria-pressed={active}
+                    onClick={() => updateParam('publisher', active ? null : publisher)}
+                  >
+                    @{publisher}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </section>
 
       <section className="container browse-results" aria-live="polite">
@@ -255,6 +300,12 @@ export function BrowsePage() {
               <>
                 {' '}
                 for <span className="results-query">“{query.trim()}”</span>
+              </>
+            )}
+            {publisherFilter && (
+              <>
+                {' '}
+                by <span className="results-query">@{publisherFilter}</span>
               </>
             )}
             {!hasFilters && totals && (

@@ -224,7 +224,13 @@ export function SeriesPage() {
 
           {series.publishedBy && (
             <p className="series-publisher">
-              Published by <strong>@{series.publishedBy}</strong>
+              Published by{' '}
+              <Link
+                to={`/browse?publisher=${encodeURIComponent(series.publishedBy)}`}
+                title={`See all stories by @${series.publishedBy}`}
+              >
+                <strong>@{series.publishedBy}</strong>
+              </Link>
             </p>
           )}
 
@@ -408,7 +414,11 @@ export function SeriesPage() {
                 {series.publishedBy && (
                   <div>
                     <dt>Publisher</dt>
-                    <dd>@{series.publishedBy}</dd>
+                    <dd>
+                      <Link to={`/browse?publisher=${encodeURIComponent(series.publishedBy)}`}>
+                        @{series.publishedBy}
+                      </Link>
+                    </dd>
                   </div>
                 )}
                 <div>

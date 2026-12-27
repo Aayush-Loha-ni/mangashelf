@@ -194,6 +194,17 @@ export function allGenres(library: Library): string[] {
     .map(([genre]) => genre);
 }
 
+export function allPublishers(library: Library): string[] {
+  const counts = new Map<string, number>();
+  for (const series of library.series) {
+    if (!series.publishedBy) continue;
+    counts.set(series.publishedBy, (counts.get(series.publishedBy) || 0) + 1);
+  }
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([publisher]) => publisher);
+}
+
 export function firstUnreadChapter(series: Series, lastChapterId?: string): Chapter | null {
   const ordered = sortChaptersAsc(series.chapters);
   if (ordered.length === 0) return null;
