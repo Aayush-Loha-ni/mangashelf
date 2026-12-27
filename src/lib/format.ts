@@ -64,6 +64,14 @@ export function chapterLabel(chapter: Pick<Chapter, 'number'>): string {
   return chapterShortLabel(chapter.number);
 }
 
+export function isNewChapter(
+  chapter: Pick<Chapter, 'createdAt' | 'updatedAt'>,
+  now = Date.now(),
+): boolean {
+  const stamp = Date.parse(chapter.updatedAt || chapter.createdAt);
+  return Number.isFinite(stamp) && now - stamp < 7 * 24 * 60 * 60 * 1000;
+}
+
 export function totalPages(series: Pick<Series, 'chapters'>): number {
   return series.chapters.reduce((sum, chapter) => sum + chapter.pages.length, 0);
 }

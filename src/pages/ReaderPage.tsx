@@ -37,6 +37,7 @@ import type {
   Chapter,
   ComicPage,
   ProgressMap,
+  ReadingHistoryEntry,
   ReadingProgress,
   Series,
 } from '../types';
@@ -48,9 +49,15 @@ interface ReaderSettings {
   mode: ReaderMode;
   rtl: boolean;
   background: ReaderBackground;
+  spread: boolean;
 }
 
-const DEFAULT_SETTINGS: ReaderSettings = { mode: 'scroll', rtl: false, background: 'ink' };
+const DEFAULT_SETTINGS: ReaderSettings = {
+  mode: 'scroll',
+  rtl: false,
+  background: 'ink',
+  spread: false,
+};
 const BACKGROUNDS: ReaderBackground[] = ['ink', 'black', 'paper'];
 
 function sanitizeSettings(raw: ReaderSettings | null | undefined): ReaderSettings {
@@ -59,6 +66,7 @@ function sanitizeSettings(raw: ReaderSettings | null | undefined): ReaderSetting
     mode: source.mode === 'paged' ? 'paged' : 'scroll',
     rtl: Boolean(source.rtl),
     background: BACKGROUNDS.includes(source.background) ? source.background : 'ink',
+    spread: Boolean(source.spread),
   };
 }
 
@@ -72,6 +80,7 @@ export function ReaderPage() {
     'panel:reader-settings',
     DEFAULT_SETTINGS,
   );
+  const [, setHistory] = usePersistentState<ReadingHistoryEntry[]>('panel:history', []);
 
   const settings = useMemo(() => sanitizeSettings(rawSettings), [rawSettings]);
 
@@ -84,6 +93,22 @@ export function ReaderPage() {
 
   const series = library?.series.find((item) => item.id === seriesId) || null;
   const chapter = series?.chapters.find((item) => item.id === chapterId) || null;
+
+  // Remember the last chapters a reader opened, newest first.
+  useEffect(() => {
+    if (!series || !chapter) return;
+    const entry: ReadingHistoryEntry = {
+      seriesId: series.id,
+      chapterId: chapter.id,
+      readAt: new Date().toISOString(),
+    };
+    setHistory((previous) => [
+      entry,
+      ...previous.filter(
+        (item) => !(item.seriesId === series.id && item.chapterId === chapter.id),
+      ),
+    ].slice(0, 40));
+  }, [series, chapter, setHistory]);
 
   if (!series || !chapter) {
     return (
@@ -171,8 +196,9 @@ function ReaderView({
       ? Math.min(100, Math.max(0, saved.percent))
       : 0;
 
-  const [pageIndex, setPageIndex] = useState(resumable);
-  const [activePage, setActivePage] = useState(resumable);
+  const alignedStart = settings.spread ? resumable - (resumable % 2) : resumable;
+  const [pageIndex, setPageIndex] = useState(alignedStart);
+  const [activePage, setActivePage] = useState(alignedStart);
   const [scrollPercent, setScrollPercent] = useState(resumePercent);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -238,17 +264,20 @@ function ReaderView({
     queueSave(current, percent);
   };
 
-  const showPage = (next: number) => {
+  const pagedStep = settings.spread ? 2 : 1;
+
+  const showPage = (next: number, span?: number) => {
     if (pages.length === 0) return;
     const clamped = Math.min(pages.length - 1, Math.max(0, next));
+    const pageSpan = span ?? (settings.mode === 'paged' && settings.spread ? 2 : 1);
     setPageIndex(clamped);
     setActivePage(clamped);
-    queueSave(clamped, ((clamped + 1) / pages.length) * 100, true);
+    queueSave(clamped, (Math.min(pages.length, clamped + pageSpan) / pages.length) * 100, true);
   };
 
   const goForward = () => {
-    if (pageIndex < pages.length - 1) {
-      showPage(pageIndex + 1);
+    if (pageIndex + pagedStep < pages.length) {
+      showPage(pageIndex + pagedStep);
     } else if (nextChapter) {
       navigate(`/read/${series.id}/${nextChapter.id}`);
     } else {
@@ -257,13 +286,24 @@ function ReaderView({
   };
 
   const goBackward = () => {
-    if (pageIndex > 0) showPage(pageIndex - 1);
+    if (pageIndex > 0) showPage(Math.max(0, pageIndex - pagedStep));
   };
 
   const switchMode = (mode: ReaderMode) => {
     if (mode === settings.mode) return;
-    if (mode === 'paged') setPageIndex(activePage);
+    if (mode === 'paged') {
+      const aligned = settings.spread ? activePage - (activePage % 2) : activePage;
+      setPageIndex(aligned);
+      setActivePage(aligned);
+    }
     onSettingsChange({ ...settings, mode });
+  };
+
+  const setSpread = (spread: boolean) => {
+    if (spread === settings.spread) return;
+    onSettingsChange({ ...settings, spread });
+    const aligned = spread ? pageIndex - (pageIndex % 2) : pageIndex;
+    if (aligned !== pageIndex) showPage(aligned, spread ? 2 : 1);
   };
 
   const toggleFullscreen = () => {
@@ -312,13 +352,16 @@ function ReaderView({
   // Preload the neighboring pages in paged mode.
   useEffect(() => {
     if (settings.mode !== 'paged') return;
-    for (const index of [pageIndex + 1, pageIndex - 1]) {
+    const neighbors = settings.spread
+      ? [pageIndex + 1, pageIndex + 2, pageIndex - 1, pageIndex - 2]
+      : [pageIndex + 1, pageIndex - 1];
+    for (const index of neighbors) {
       const page = pages[index];
       if (!page) continue;
       const preload = new Image();
       preload.src = assetUrl(page.src);
     }
-  }, [pageIndex, pages, settings.mode]);
+  }, [pageIndex, pages, settings.mode, settings.spread]);
 
   // Keyboard controls.
   useEffect(() => {
@@ -360,11 +403,21 @@ function ReaderView({
     return () => document.removeEventListener('fullscreenchange', onChange);
   }, []);
 
+  const spreadOrder =
+    settings.spread && pages.length > 1
+      ? settings.rtl
+        ? [pageIndex + 1, pageIndex]
+        : [pageIndex, pageIndex + 1]
+      : [pageIndex];
+  const pagedItems = spreadOrder
+    .filter((index) => index >= 0 && index < pages.length)
+    .map((index) => ({ page: pages[index], index }));
+
   const progressPercent =
     pages.length === 0
       ? 0
       : settings.mode === 'paged'
-        ? ((pageIndex + 1) / pages.length) * 100
+        ? ((pageIndex + pagedItems.length) / pages.length) * 100
         : scrollPercent;
 
   const chapterHeading = `${chapter.number === 0 ? 'Prologue' : chapterLabel(chapter)}${
@@ -391,8 +444,7 @@ function ReaderView({
     );
   }
 
-  const currentPage = pages[pageIndex];
-  const isLastPage = pageIndex >= pages.length - 1;
+  const isLastPage = pageIndex + pagedItems.length >= pages.length;
   const nextActionLabel = !isLastPage ? 'Next page' : nextChapter ? 'Next chapter' : 'Finish chapter';
   const isPaged = settings.mode === 'paged';
 
@@ -542,6 +594,31 @@ function ReaderView({
             </div>
 
             {isPaged && (
+              <div className="setting-group">
+                <span className="setting-label">Page layout</span>
+                <div className="setting-options">
+                  <button
+                    type="button"
+                    className={cx(!settings.spread && 'is-active')}
+                    onClick={() => setSpread(false)}
+                    aria-pressed={!settings.spread}
+                  >
+                    Single page
+                  </button>
+                  <button
+                    type="button"
+                    className={cx(settings.spread && 'is-active')}
+                    onClick={() => setSpread(true)}
+                    aria-pressed={settings.spread}
+                  >
+                    Double page
+                  </button>
+                </div>
+                <p className="setting-hint">Double page shows two pages side by side.</p>
+              </div>
+            )}
+
+            {isPaged && (
               <p className="setting-keys">
                 <kbd>←</kbd>
                 <kbd>→</kbd> turn pages. Click the edges too.
@@ -590,6 +667,12 @@ function ReaderView({
                         }.`
                       : 'New chapters will appear here when the creator publishes them.'}
                   </p>
+                  {chapter.note && (
+                    <blockquote className="reader-note">
+                      <span>From {series.author}</span>
+                      <p>{chapter.note}</p>
+                    </blockquote>
+                  )}
                   <div className="reader-end-actions">
                     {nextChapter && (
                       <Link
@@ -623,17 +706,26 @@ function ReaderView({
         ) : (
           <div className="reader-paged">
             <div className="reader-paged-stage">
-              <div className="reader-paged-frame">
-                <ReaderImage
-                  key={`${currentPage.src}-${pageIndex}`}
-                  page={currentPage}
-                  index={pageIndex}
-                  eager
-                  paged
-                  alt={`${series.title}, ${chapterLabel(chapter)}, page ${pageIndex + 1}`}
-                />
+              <div className={cx('reader-paged-frame', pagedItems.length > 1 && 'is-spread')}>
+                {pagedItems.map((item) => (
+                  <ReaderImage
+                    key={`${item.page.src}-${item.index}`}
+                    page={item.page}
+                    index={item.index}
+                    eager
+                    paged
+                    alt={`${series.title}, ${chapterLabel(chapter)}, page ${item.index + 1}`}
+                  />
+                ))}
               </div>
             </div>
+
+            {chapter.note && isLastPage && (
+              <div className="reader-paged-note" role="note">
+                <span>From {series.author}</span>
+                <p>{chapter.note}</p>
+              </div>
+            )}
 
             <button
               type="button"
@@ -676,7 +768,16 @@ function ReaderView({
                 <ChevronLeft size={18} aria-hidden="true" /> Previous
               </button>
               <span className="reader-page-indicator">
-                Page <strong>{pageIndex + 1}</strong> / {pages.length}
+                {pagedItems.length > 1 ? (
+                  <>
+                    Pages <strong>{pageIndex + 1}–{pageIndex + pagedItems.length}</strong> /{' '}
+                    {pages.length}
+                  </>
+                ) : (
+                  <>
+                    Page <strong>{pageIndex + 1}</strong> / {pages.length}
+                  </>
+                )}
               </span>
               <button type="button" className="reader-page-button is-next" onClick={goForward}>
                 {nextActionLabel}

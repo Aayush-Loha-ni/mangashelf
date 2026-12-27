@@ -9,9 +9,10 @@ interface SeriesCardProps {
   chapter?: Chapter;
   rank?: number;
   showType?: boolean;
+  statusLabel?: string;
 }
 
-export function SeriesCard({ series, chapter, rank, showType = true }: SeriesCardProps) {
+export function SeriesCard({ series, chapter, rank, showType = true, statusLabel }: SeriesCardProps) {
   const style = { '--type-color': typeColor(series.type) } as CSSProperties;
   const updatedAt = chapter ? chapter.updatedAt || chapter.createdAt : series.updatedAt;
   const secondary = chapter
@@ -30,9 +31,17 @@ export function SeriesCard({ series, chapter, rank, showType = true }: SeriesCar
         <h3>{series.title}</h3>
         <p className={cx('series-card-sub', chapter && 'is-chapter')}>{secondary}</p>
         <p className="series-card-meta">
-          {chapter
-            ? `${timeAgo(updatedAt)} · ${chapterLabel(chapter)}`
-            : `${series.chapters.length} ${series.chapters.length === 1 ? 'chapter' : 'chapters'} · ${series.status}`}
+          {chapter ? (
+            `${timeAgo(updatedAt)} · ${chapterLabel(chapter)}`
+          ) : statusLabel ? (
+            <>
+              <span className="card-status-pill">{statusLabel}</span>{' '}
+              {series.chapters.length} {series.chapters.length === 1 ? 'chapter' : 'chapters'} ·{' '}
+              {series.status}
+            </>
+          ) : (
+            `${series.chapters.length} ${series.chapters.length === 1 ? 'chapter' : 'chapters'} · ${series.status}`
+          )}
         </p>
       </div>
     </Link>

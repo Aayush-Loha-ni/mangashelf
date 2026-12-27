@@ -4,6 +4,12 @@ export type SeriesType = (typeof SERIES_TYPES)[number];
 export const SERIES_STATUSES = ['Ongoing', 'Completed', 'Hiatus'] as const;
 export type SeriesStatus = (typeof SERIES_STATUSES)[number];
 
+export const SERIES_RATINGS = ['Everyone', 'Teen', 'Mature'] as const;
+export type SeriesRating = (typeof SERIES_RATINGS)[number];
+
+export const SHELF_STATUSES = ['Reading', 'Plan to read', 'On hold', 'Completed', 'Dropped'] as const;
+export type ShelfStatus = (typeof SHELF_STATUSES)[number];
+
 export const GENRE_SUGGESTIONS = [
   'Action',
   'Adventure',
@@ -32,6 +38,7 @@ export interface Chapter {
   id: string;
   number: number;
   title: string;
+  note?: string;
   pages: ComicPage[];
   createdAt: string;
   updatedAt?: string;
@@ -49,6 +56,7 @@ export interface Series {
   artist: string;
   year?: number;
   language?: string;
+  rating?: SeriesRating;
   cover: string;
   coverWidth?: number;
   coverHeight?: number;
@@ -91,6 +99,12 @@ export interface ReadingProgress {
 
 export type ProgressMap = Record<string, ReadingProgress>;
 
+export interface ReadingHistoryEntry {
+  seriesId: string;
+  chapterId: string;
+  readAt: string;
+}
+
 export interface LatestChapter {
   series: Series;
   chapter: Chapter;
@@ -107,4 +121,5 @@ export interface StudioSeriesFields {
   artist: string;
   year: string;
   language: string;
+  rating: SeriesRating;
 }

@@ -31,10 +31,12 @@ import {
   type CommitPlan,
 } from '../lib/publish';
 import {
+  SERIES_RATINGS,
   SERIES_STATUSES,
   SERIES_TYPES,
   type PreparedImage,
   type Series,
+  type SeriesRating,
   type SeriesType,
   type StudioSeriesFields,
 } from '../types';
@@ -68,6 +70,7 @@ function fieldsFromSeries(series: Series): StudioSeriesFields {
     artist: series.artist,
     year: series.year ? String(series.year) : '',
     language: series.language || '',
+    rating: series.rating || 'Everyone',
   };
 }
 
@@ -83,6 +86,7 @@ function emptyFields(): StudioSeriesFields {
     artist: '',
     year: String(new Date().getFullYear()),
     language: 'English',
+    rating: 'Everyone',
   };
 }
 
@@ -108,6 +112,7 @@ function SeriesForm() {
   const [pages, setPages] = useState<PreparedImage[]>([]);
   const [chapterNumber, setChapterNumber] = useState('1');
   const [chapterTitle, setChapterTitle] = useState('');
+  const [chapterNote, setChapterNote] = useState('');
   const [coverBusy, setCoverBusy] = useState(false);
   const [pageBusy, setPageBusy] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
@@ -241,6 +246,7 @@ function SeriesForm() {
             cover,
             chapterNumber: Number(chapterNumber),
             chapterTitle,
+            chapterNote,
             pages,
           },
           now,
@@ -491,7 +497,7 @@ function SeriesForm() {
               </div>
             </fieldset>
 
-            <div className="form-grid three">
+            <div className="form-grid two">
               <label className="field">
                 <span>Status</span>
                 <select
@@ -508,6 +514,26 @@ function SeriesForm() {
                   ))}
                 </select>
               </label>
+              <label className="field">
+                <span>Content rating</span>
+                <select
+                  value={fields.rating}
+                  onChange={(event) => updateField('rating', event.target.value as SeriesRating)}
+                  disabled={isPublishing}
+                >
+                  {SERIES_RATINGS.map((rating) => (
+                    <option key={rating} value={rating}>
+                      {rating}
+                    </option>
+                  ))}
+                </select>
+                <span className="field-hint">
+                  Everyone, Teen or Mature. Readers can filter by this.
+                </span>
+              </label>
+            </div>
+
+            <div className="form-grid two">
               <label className="field">
                 <span>
                   Year <small>optional</small>
@@ -633,6 +659,20 @@ function SeriesForm() {
                 />
               </label>
             </div>
+
+            <label className="field">
+              <span>
+                Author note <small>optional</small>
+              </span>
+              <textarea
+                rows={2}
+                value={chapterNote}
+                onChange={(event) => setChapterNote(event.target.value)}
+                placeholder="A short note shown at the end of the chapter"
+                maxLength={300}
+                disabled={isPublishing}
+              />
+            </label>
 
             <div className="field">
               <span>

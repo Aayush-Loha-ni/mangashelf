@@ -4,6 +4,7 @@ import type {
   Library,
   PreparedImage,
   Series,
+  SeriesRating,
   SeriesStatus,
   SeriesType,
   StudioSeriesFields,
@@ -33,6 +34,7 @@ export interface CleanSeriesFields {
   artist: string;
   year?: number;
   language?: string;
+  rating: SeriesRating;
 }
 
 export interface NewSeriesInput {
@@ -40,12 +42,14 @@ export interface NewSeriesInput {
   cover: PreparedImage;
   chapterNumber: number;
   chapterTitle: string;
+  chapterNote?: string;
   pages: PreparedImage[];
 }
 
 export interface NewChapterInput {
   number: number;
   title: string;
+  note?: string;
   pages: PreparedImage[];
 }
 
@@ -75,6 +79,7 @@ export function toCleanFields(input: StudioSeriesFields): CleanSeriesFields {
     artist: input.artist.trim() || input.author.trim() || 'Unknown creator',
     year: Number.isFinite(yearNumber) && yearNumber > 0 ? Math.round(yearNumber) : undefined,
     language: input.language.trim() || undefined,
+    rating: input.rating || 'Everyone',
   };
 }
 
@@ -128,6 +133,7 @@ export async function buildCreateSeriesCommit(
     id: chapterId,
     number: input.chapterNumber,
     title: input.chapterTitle.trim(),
+    note: input.chapterNote?.trim() || undefined,
     pages: comicPages,
     createdAt: nowIso,
     updatedAt: nowIso,
@@ -213,6 +219,7 @@ export async function buildAddChapterCommit(
     id: chapterId,
     number: input.number,
     title: input.title.trim(),
+    note: input.note?.trim() || undefined,
     pages: comicPages,
     createdAt: nowIso,
     updatedAt: nowIso,

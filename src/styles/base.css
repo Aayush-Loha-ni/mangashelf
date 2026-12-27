@@ -807,6 +807,19 @@ button.chip:hover {
   line-height: 1.45;
 }
 
+.card-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.64rem;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
 /* ---------- Empty states ---------- */
 
 .empty-state {

@@ -6,9 +6,11 @@ import { EmptyState } from '../components/EmptyState';
 import { SeriesCard } from '../components/SeriesCard';
 import { allGenres, cx, getLibraryTotals } from '../lib/format';
 import {
+  SERIES_RATINGS,
   SERIES_STATUSES,
   SERIES_TYPES,
   type Series,
+  type SeriesRating,
   type SeriesStatus,
   type SeriesType,
 } from '../types';
@@ -28,6 +30,10 @@ function parseType(value: string | null): SeriesType | null {
 
 function parseStatus(value: string | null): SeriesStatus | null {
   return value && (SERIES_STATUSES as readonly string[]).includes(value) ? (value as SeriesStatus) : null;
+}
+
+function parseRating(value: string | null): SeriesRating | null {
+  return value && (SERIES_RATINGS as readonly string[]).includes(value) ? (value as SeriesRating) : null;
 }
 
 function parseSort(value: string | null): SortValue {
@@ -52,6 +58,7 @@ export function BrowsePage() {
   const query = searchParams.get('q') || '';
   const typeFilter = parseType(searchParams.get('type'));
   const statusFilter = parseStatus(searchParams.get('status'));
+  const ratingFilter = parseRating(searchParams.get('rating'));
   const genreFilter = searchParams.get('genre') || '';
   const sortBy = parseSort(searchParams.get('sort'));
 
@@ -64,6 +71,7 @@ export function BrowsePage() {
     const filtered = library.series.filter((series) => {
       if (typeFilter && series.type !== typeFilter) return false;
       if (statusFilter && series.status !== statusFilter) return false;
+      if (ratingFilter && (series.rating || 'Everyone') !== ratingFilter) return false;
       if (
         genreFilter &&
         !series.genres.some((genre) => genre.toLowerCase() === genreFilter.toLowerCase())
@@ -77,6 +85,7 @@ export function BrowsePage() {
           series.author,
           series.artist,
           series.type,
+          series.rating || '',
           series.genres.join(' '),
           series.description,
         ]
@@ -87,7 +96,7 @@ export function BrowsePage() {
       return true;
     });
     return sortSeries(filtered, sortBy);
-  }, [library, query, typeFilter, statusFilter, genreFilter, sortBy]);
+  }, [library, query, typeFilter, statusFilter, ratingFilter, genreFilter, sortBy]);
 
   if (!library) return null;
 
@@ -103,7 +112,7 @@ export function BrowsePage() {
   };
 
   const hasFilters = Boolean(
-    query || typeFilter || statusFilter || genreFilter || sortBy !== 'updated',
+    query || typeFilter || statusFilter || ratingFilter || genreFilter || sortBy !== 'updated',
   );
 
   return (
@@ -174,6 +183,20 @@ export function BrowsePage() {
                 {SERIES_STATUSES.map((status) => (
                   <option key={status} value={status}>
                     {status}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="select-field">
+              <span>Rating</span>
+              <select
+                value={ratingFilter || ''}
+                onChange={(event) => updateParam('rating', event.target.value)}
+              >
+                <option value="">Any rating</option>
+                {SERIES_RATINGS.map((rating) => (
+                  <option key={rating} value={rating}>
+                    {rating}
                   </option>
                 ))}
               </select>

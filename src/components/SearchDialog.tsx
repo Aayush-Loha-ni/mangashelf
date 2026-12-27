@@ -56,6 +56,7 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
           series.author,
           series.artist,
           series.type,
+          series.rating || '',
           series.genres.join(' '),
           series.description,
         ]

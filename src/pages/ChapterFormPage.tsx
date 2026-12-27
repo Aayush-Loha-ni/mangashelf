@@ -52,6 +52,7 @@ function ChapterForm() {
 
   const [numberValue, setNumberValue] = useState(() => String(Number(suggestedNumber.toFixed(2))));
   const [title, setTitle] = useState('');
+  const [note, setNote] = useState('');
   const [pages, setPages] = useState<PreparedImage[]>([]);
   const [pageBusy, setPageBusy] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
@@ -113,7 +114,7 @@ function ChapterForm() {
       const plan = await buildAddChapterCommit(
         library,
         existing,
-        { number, title, pages },
+        { number, title, note, pages },
         new Date().toISOString(),
       );
 
@@ -269,6 +270,20 @@ function ChapterForm() {
               />
             </label>
           </div>
+
+          <label className="field">
+            <span>
+              Author note <small>optional</small>
+            </span>
+            <textarea
+              rows={2}
+              value={note}
+              onChange={(event) => setNote(event.target.value)}
+              placeholder="A short note for readers at the end of the chapter"
+              maxLength={300}
+              disabled={isPublishing}
+            />
+          </label>
 
           <div className="field">
             <span>

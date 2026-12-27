@@ -10,11 +10,11 @@ Panel is a minimalist comics library and creator studio for fan-made **manga, ma
 ## What is in the box
 
 - Home page with a featured shelf, latest updates by format, and a creator call to action
-- Browse page with search, format filter, genre filter, status filter and sorting
-- Series pages with cover, details, chapter list and related stories
-- Immersive reader with scroll mode, paged mode, right-to-left reading, three backgrounds, keyboard shortcuts, progress saving and fullscreen
-- Bookmarks / "Your shelf" with saved series and reading progress
-- Creator Studio to publish a new series, add chapters, edit details, replace a cover or delete a series
+- Browse page with search, format filter, genre filter, status filter, content rating filter and sorting
+- Series pages with cover, details, content rating, reading status, a share button, chapter list with new-chapter badges, and related stories
+- Immersive reader with scroll mode, paged mode, single or double page layout, right-to-left reading, three backgrounds, keyboard shortcuts, progress saving, chapter author notes and fullscreen
+- Your shelf with saved series, reading statuses (Reading, Plan to read, On hold, Completed, Dropped), reading history and reading progress
+- Creator Studio to publish a new series, add chapters with optional author notes, set a content rating, edit details, replace a cover or delete a series
 - Dark and light themes, responsive layout, and an original demo library of 8 series
 
 ## How publishing works

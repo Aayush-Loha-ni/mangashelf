@@ -1,4 +1,4 @@
-import { useMemo, type CSSProperties } from 'react';
+import { useMemo, useState, type CSSProperties } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -6,11 +6,13 @@ import {
   BookOpen,
   Bookmark,
   BookmarkCheck,
+  Check,
   Clock,
   FileText,
   Layers,
   Plus,
   Settings2,
+  Share2,
 } from 'lucide-react';
 import { useLibrary } from '../context/LibraryContext';
 import { useGitHub } from '../context/GitHubContext';
@@ -27,6 +29,7 @@ import {
   formatNumber,
   getAdjacentChapters,
   getRelatedSeries,
+  isNewChapter,
   pluralize,
   readingMinutes,
   sortChaptersAsc,
@@ -35,7 +38,7 @@ import {
   totalPages,
   typeColor,
 } from '../lib/format';
-import type { ProgressMap } from '../types';
+import { SHELF_STATUSES, type ProgressMap, type ShelfStatus } from '../types';
 
 export function SeriesPage() {
   const { seriesId } = useParams<{ seriesId: string }>();
@@ -43,6 +46,11 @@ export function SeriesPage() {
   const { isConnected } = useGitHub();
   const [bookmarks, setBookmarks] = usePersistentState<string[]>('panel:bookmarks', []);
   const [progressMap] = usePersistentState<ProgressMap>('panel:progress', {});
+  const [shelfStatuses, setShelfStatuses] = usePersistentState<Record<string, ShelfStatus>>(
+    'panel:shelf-status',
+    {},
+  );
+  const [linkCopied, setLinkCopied] = useState(false);
 
   const series = useMemo(
     () => library?.series.find((item) => item.id === seriesId) || null,
@@ -107,12 +115,62 @@ export function SeriesPage() {
   const pages = totalPages(series);
   const typeStyle = { '--type-color': typeColor(series.type) } as CSSProperties;
 
+  const shelfStatus = shelfStatuses[series.id] || null;
+
   const toggleBookmark = () => {
-    setBookmarks((previous) =>
-      previous.includes(series.id)
-        ? previous.filter((id) => id !== series.id)
-        : [series.id, ...previous],
-    );
+    if (saved) {
+      setBookmarks((previous) => previous.filter((id) => id !== series.id));
+      setShelfStatuses((previous) => {
+        if (!(series.id in previous)) return previous;
+        const next = { ...previous };
+        delete next[series.id];
+        return next;
+      });
+    } else {
+      setBookmarks((previous) => [series.id, ...previous]);
+    }
+  };
+
+  const setStatus = (status: ShelfStatus | null) => {
+    setShelfStatuses((previous) => {
+      const next = { ...previous };
+      if (status) next[series.id] = status;
+      else delete next[series.id];
+      return next;
+    });
+    if (status) {
+      setBookmarks((previous) =>
+        previous.includes(series.id) ? previous : [series.id, ...previous],
+      );
+    }
+  };
+
+  const handleShare = async () => {
+    const url = `${window.location.origin}${window.location.pathname}#/series/${series.id}`;
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(url);
+      copied = true;
+    } catch {
+      // Clipboard access can be blocked; fall back to a temporary text field.
+      try {
+        const field = document.createElement('textarea');
+        field.value = url;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        copied = document.execCommand('copy');
+        field.remove();
+      } catch {
+        copied = false;
+      }
+    }
+    if (copied) {
+      setLinkCopied(true);
+      window.setTimeout(() => setLinkCopied(false), 2000);
+    }
   };
 
   return (
@@ -140,6 +198,11 @@ export function SeriesPage() {
             <span className={cx('status-pill', `status-${series.status.toLowerCase()}`)}>
               <span className="status-dot" aria-hidden="true" /> {series.status}
             </span>
+            {series.rating && (
+              <span className={cx('rating-badge', `rating-${series.rating.toLowerCase()}`)}>
+                {series.rating}
+              </span>
+            )}
             {series.year && <span className="series-badge-plain">{series.year}</span>}
             {series.language && <span className="series-badge-plain">{series.language}</span>}
           </div>
@@ -213,6 +276,36 @@ export function SeriesPage() {
               )}
               {saved ? 'On your shelf' : 'Save to shelf'}
             </button>
+            <button
+              type="button"
+              className="btn btn-ghost btn-lg series-share"
+              onClick={() => void handleShare()}
+            >
+              {linkCopied ? (
+                <Check size={18} aria-hidden="true" />
+              ) : (
+                <Share2 size={18} aria-hidden="true" />
+              )}
+              {linkCopied ? 'Link copied' : 'Share'}
+            </button>
+          </div>
+
+          <div className="shelf-status-row" role="group" aria-label="Reading status">
+            <span className="shelf-status-label">Reading status</span>
+            {SHELF_STATUSES.map((status) => {
+              const active = shelfStatus === status;
+              return (
+                <button
+                  key={status}
+                  type="button"
+                  className={cx('chip', 'shelf-chip', active && 'is-active')}
+                  aria-pressed={active}
+                  onClick={() => setStatus(active ? null : status)}
+                >
+                  {status}
+                </button>
+              );
+            })}
           </div>
 
           <p className="series-updated">
@@ -248,8 +341,11 @@ export function SeriesPage() {
                           {chapter.number === 0 ? '0' : formatNumber(chapter.number).padStart(2, '0')}
                         </span>
                         <span className="chapter-main">
-                          <span className="chapter-title">
-                            {chapter.title || chapterLabel(chapter)}
+                          <span className="chapter-title-row">
+                            <span className="chapter-title">
+                              {chapter.title || chapterLabel(chapter)}
+                            </span>
+                            {isNewChapter(chapter) && <span className="new-pill">New</span>}
                           </span>
                           <span className="chapter-meta">
                             {chapter.number === 0 ? 'Prologue' : `Chapter ${formatNumber(chapter.number)}`}
@@ -311,6 +407,12 @@ export function SeriesPage() {
                   <dt>Status</dt>
                   <dd>{series.status}</dd>
                 </div>
+                {series.rating && (
+                  <div>
+                    <dt>Rating</dt>
+                    <dd>{series.rating}</dd>
+                  </div>
+                )}
                 {series.year && (
                   <div>
                     <dt>Year</dt>
