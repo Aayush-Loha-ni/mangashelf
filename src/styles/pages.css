@@ -142,7 +142,7 @@
 
 .genre-filter-row {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: 88px minmax(0, 1fr);
   align-items: start;
   gap: 12px;
   padding-top: 12px;
@@ -150,8 +150,6 @@
 }
 
 .genre-filter-label {
-  flex-shrink: 0;
-  min-width: 84px;
   padding-top: 7px;
   color: var(--faint);
   font-size: 0.68rem;
