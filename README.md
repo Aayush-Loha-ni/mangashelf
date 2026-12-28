@@ -1,11 +1,18 @@
-# Panel
+# MangaShelf
 
 **Fan-made comics, panel by panel.**
 
-Panel is a minimalist comics library and creator studio for fan-made **manga, manhwa, manhua and comics**. Readers browse, search, bookmark and read in a scroll or page-by-page reader. Creators upload covers and chapter pages straight from the browser, and everything is stored as files in a GitHub repository and served by GitHub Pages. There is no database and no server to run.
+MangaShelf is a minimalist comics library and creator studio for fan-made **manga, manhwa, manhua and comics**. Readers browse, search, bookmark and read in a scroll or page-by-page reader. Creators upload covers and chapter pages straight from the browser, and everything is stored as files in a GitHub repository and served by GitHub Pages. There is no database and no server to run.
 
-- **Live site:** https://aayush-loha-ni.github.io/panel/
-- **Repository:** https://github.com/Aayush-Loha-ni/panel
+- **Live site:** https://aayush-loha-ni.github.io/mangashelf/
+- **Repository:** https://github.com/Aayush-Loha-ni/mangashelf
+- **Custom domain (planned):** `mangashelf.is-a.dev`
+
+### Custom domain plan
+
+The site will move to the free subdomain `mangashelf.is-a.dev` after the is-a.dev request is approved (PR [is-a-dev/register#68143](https://github.com/is-a-dev/register/pull/68143)). The repo already has `public/CNAME` set to `mangashelf.is-a.dev`.
+
+If the is-a.dev request is rejected, the backup is the free domain `mangashelf.eu.org`. DNS records and cutover steps for the backup are in [`docs/eu.org.md`](docs/eu.org.md) and [`docs/eu.org-dns.txt`](docs/eu.org-dns.txt).
 
 ## What is in the box
 
@@ -21,15 +28,15 @@ Panel is a minimalist comics library and creator studio for fan-made **manga, ma
 ## How publishing works
 
 1. Open **Studio** and connect your GitHub account with a fine-grained personal access token (see below).
-2. Add a cover, story details and chapter pages. Panel compresses images in the browser and shows you a preview.
-3. Press publish. Panel uses the GitHub Git Data API to upload the files, update `public/library.json` and create **one commit** on your branch. New series store `publishedBy`, the GitHub login of the token owner. That login is unique, so each creator's work is grouped under one username.
+2. Add a cover, story details and chapter pages. MangaShelf compresses images in the browser and shows you a preview.
+3. Press publish. MangaShelf uses the GitHub Git Data API to upload the files, update `public/library.json` and create **one commit** on your branch. New series store `publishedBy`, the GitHub login of the token owner. That login is unique, so each creator's work is grouped under one username.
 4. The GitHub Actions workflow in `.github/workflows/deploy.yml` rebuilds the site and GitHub Pages puts it live. The success screen waits for the new `library.json` to appear, then links straight to the published series or chapter.
 
 ### Connecting GitHub (one-time setup)
 
 1. Go to **GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
 2. Set **Resource owner** to the repository owner (for example `Aayush-Loha-ni`).
-3. Under **Repository access**, choose **Only select repositories** and pick this repository (`panel`).
+3. Under **Repository access**, choose **Only select repositories** and pick this repository (`mangashelf`).
 4. Under **Repository permissions**, set **Contents → Read and write**. Leave the rest as default.
 5. Copy the token, open the site's **Studio**, paste it into the connect dialog and press **Connect**.
 
@@ -74,7 +81,7 @@ For local development against a real repository, copy `.env.example` to `.env` a
 
 ```
 VITE_GITHUB_OWNER=Aayush-Loha-ni
-VITE_GITHUB_REPO=panel
+VITE_GITHUB_REPO=mangashelf
 VITE_GITHUB_BRANCH=main
 ```
 
@@ -86,6 +93,7 @@ The deploy workflow fills these in automatically from the repository, so no secr
 2. In **Settings → Pages**, set **Source** to **GitHub Actions**.
 3. Every push to `main` runs `.github/workflows/deploy.yml`: it installs dependencies, builds with Vite, uploads the `dist` artifact and deploys it with `actions/deploy-pages`.
 4. The site is available at `https://<owner>.github.io/<repo>/`.
+5. For a custom domain, add the domain in **Settings → Pages**, then put the same domain in `public/CNAME`.
 
 The workflow needs `contents: read`, `pages: write` and `id-token: write`, which are already declared in the file.
 
@@ -105,7 +113,7 @@ Then publish everything from Studio. You can delete `public/uploads/*` as well o
 
 ## Fan-made content policy
 
-Panel is for **original fan-made work** — your own manga, manhwa, manhua and comics, or work you have explicit permission to share. Do not upload scans or translations of copyrighted commercial series. Stories and art belong to their creators; the demo titles and artwork in this repository are original placeholders made for this project.
+MangaShelf is for **original fan-made work** — your own manga, manhwa, manhua and comics, or work you have explicit permission to share. Do not upload scans or translations of copyrighted commercial series. Stories and art belong to their creators; the demo titles and artwork in this repository are original placeholders made for this project.
 
 ## Tech stack
 
@@ -122,6 +130,7 @@ public/
   library.json          demo library data
   uploads/              demo covers and sample pages
   favicon.svg
+  CNAME                 custom domain name
 src/
   components/           shared UI, dialogs, drop zones, publish feedback
   context/              library cache, GitHub connection, app actions
@@ -134,5 +143,9 @@ src/
     publish.ts          commit plans for create / edit / add chapter / delete
   pages/                Home, Browse, Bookmarks, Series, Reader, Studio pages
   styles/               base, site, pages, reader, studio
+docs/
+  eu.org.md             backup domain plan (mangashelf.eu.org)
+  eu.org-dns.txt        DNS records for the backup domain
+  CNAME.eu.org          CNAME content for the backup domain
 .github/workflows/deploy.yml
 ```
