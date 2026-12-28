@@ -1,0 +1,22 @@
+; DNS records for mangashelf.eu.org (GitHub Pages)
+; Zone: mangashelf.eu.org
+; TTL: 3600 (or the default of your DNS host)
+
+; Apex: GitHub Pages IPv4
+@   3600 IN A     185.199.108.153
+@   3600 IN A     185.199.109.153
+@   3600 IN A     185.199.110.153
+@   3600 IN A     185.199.111.153
+
+; Apex: GitHub Pages IPv6 (optional; keep the A records too)
+@   3600 IN AAAA  2606:50c0:8000::153
+@   3600 IN AAAA  2606:50c0:8001::153
+@   3600 IN AAAA  2606:50c0:8002::153
+@   3600 IN AAAA  2606:50c0:8003::153
+
+; www subdomain: point to the GitHub Pages hostname, no repo name
+www 3600 IN CNAME aayush-loha-ni.github.io.
+
+; GitHub Pages domain verification
+; Get the value from GitHub: profile Settings > Pages > Add a domain > mangashelf.eu.org
+_github-pages-challenge-Aayush-Loha-ni 3600 IN TXT "REPLACE_WITH_CODE_FROM_GITHUB"
